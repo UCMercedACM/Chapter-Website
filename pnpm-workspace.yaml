@@ -4,7 +4,7 @@
 trustLockfile: true
 
 # Enable Global Virtual Store (GVS) to heavily increase performance
-enableGlobalVirtualStore: true
+virtualStoreType: global
 addMissingPeerTypes: true
 
 allowBuilds:
