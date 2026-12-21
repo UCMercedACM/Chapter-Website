@@ -126,7 +126,7 @@ const passwordSchema = z
     confirmPassword: z.string().min(1, "Re-enter your new password."),
   })
   .refine((values) => values.password === values.confirmPassword, {
-    message: "Both passwords must match.",
+    error: "Both passwords must match.",
     path: ["confirmPassword"],
   });
 
