@@ -321,7 +321,7 @@ const eventFormSchema = z
       .trim()
       .min(1, "A location is required.")
       .max(160, "That location is too long."),
-    date: z.date({ message: "Pick a date." }),
+    date: z.date({ error: "Pick a date." }),
     start: z.iso.time({ precision: -1, error: "Set a start time." }),
     end: z.iso.time({ precision: -1, error: "Set an end time." }),
     description: z.string().max(2000, "That description is a little too long."),
@@ -331,7 +331,7 @@ const eventFormSchema = z
       .nullish(),
   })
   .refine((value) => value.end > value.start, {
-    message: "End time must be after the start time.",
+    error: "End time must be after the start time.",
     path: ["end"],
   });
 
